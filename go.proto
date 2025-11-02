@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+option csharp_namespace = "GoGameGrpc";
+
+package gogame;
+
+import "google/protobuf/empty.proto";
+
+message RegistrarRequest {
+  string nomeJogador = 1;
+}
+
+message RegistrarResponse {
+  string cor = 1;      // "preto" ou "branco" ou ""
+  string mensagem = 2;
+}
+
+message JogadaRequest {
+  int32 linha = 1;
+  int32 coluna = 2;
+  string nomeJogador = 3;
+}
+
+message JogadaResponse {
+  bool sucesso = 1;
+  string mensagem = 2;
+}
+
+message EstadoTabuleiro {
+  repeated string linhas = 1;
+  string jogadorAtual = 2;
+  int32 capturasPreto = 3;
+  int32 capturasBranco = 4;
+  string mensagem = 5;
+}
+
+service GoGameService {
+  rpc RegistrarJogador (RegistrarRequest) returns (RegistrarResponse);
+  rpc FazerJogada (JogadaRequest) returns (JogadaResponse);
+  rpc ObterEstado (google.protobuf.Empty) returns (EstadoTabuleiro);
+}
